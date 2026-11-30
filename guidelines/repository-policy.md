@@ -51,7 +51,10 @@ The org-wide `CONTRIBUTING`, `SECURITY`, `CODE_OF_CONDUCT`, and `SUPPORT` files 
 
 ### A declared Harper version
 
-Every repository that consumes Harper declares the Harper version it targets as a semver specifier in `package.json`, under `dependencies`, `peerDependencies`, or `engines`. People and tooling can then see which Harper version a repository supports without reading its source.
+Every repository that consumes Harper declares the Harper version it targets as a semver specifier in `package.json`. People and tooling can then see which Harper version a repository supports without reading its source.
+
+- **Plugins** declare Harper in `peerDependencies`. A plugin is installed into a Harper instance and runs on that instance's Harper, so Harper is a peer. A plugin can also list Harper in `devDependencies` to run its tests, but that alone doesn't count.
+- **Every other type** declares Harper in `dependencies`, `devDependencies`, `peerDependencies`, or `engines`. Applications, templates, examples, guides, and snapshots often run Harper only during development, so `devDependencies` is enough.
 
 ### Testing and upgrades
 
