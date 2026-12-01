@@ -1,7 +1,5 @@
 # Harper Public Repository Policy
 
-> **Status: work in progress.** Refinement is expected. Automated checks for parts of this policy are in progress (see [Auditing](#auditing)). This document stays the reference for how Harper manages its public repositories.
-
 ## Why this exists
 
 Harper's GitHub organization has over 500 repositories with no sustained, org-wide management behind them. That has a real cost:
@@ -36,7 +34,7 @@ We use a custom property instead of a GitHub topic for three reasons:
 - We restrict who can edit it to org owners. Topics drift because anyone with maintain access can change them.
 - The org-wide custom properties API returns every repository's value.
 
-Topics are for discoverability only. Every public repository has a type, archived or not, because the type tells a reader what they're looking at. Internal and private repositories set this property too. They can also use a few internal-only types, which public repositories can't.
+Topics are for discoverability only. Every public repository has a type, archived or not, because the type tells a reader what they're looking at. Internal and private repositories set this property too. They can also use one internal-only type, for customer work, which public repositories can't.
 
 Some existing repositories have taxonomy types in their names. We'll rename them over time.
 
