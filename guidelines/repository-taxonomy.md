@@ -2,7 +2,7 @@
 
 Every **public** repository gets **exactly one type**. The type establishes a baseline maintenance contract: versioning, upgrades, testing, etc.
 
-These types do not apply to Harper's internal and private repositories; a separate taxonomy system is available privately for Harper engineers.
+Harper's internal and private repositories use these types too, plus a few internal-only types that Harper engineers can find in the internal repository policy. A type means the same thing whatever the repository's visibility, so a repository keeps its type when it goes public.
 
 The types defined here feed the [public repository policy](repository-policy.md), which sets what every active public repository must commit to. The policy's required meta documents are detailed in [meta documents](meta-documents.md).
 

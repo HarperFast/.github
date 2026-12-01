@@ -1,6 +1,6 @@
 # Harper Public Repository Policy
 
-> **Status: work in progress.** Refinement is expected. Automated checks for much of this policy are planned. Until they exist, this document is the reference for how Harper manages its public repositories.
+> **Status: work in progress.** Refinement is expected. Automated checks for parts of this policy are in progress (see [Auditing](#auditing)). This document stays the reference for how Harper manages its public repositories.
 
 ## Why this exists
 
@@ -36,7 +36,7 @@ We use a custom property instead of a GitHub topic for three reasons:
 - We restrict who can edit it to org owners. Topics drift because anyone with maintain access can change them.
 - The org-wide custom properties API returns every repository's value.
 
-Topics are for discoverability only. Every public repository has a type, archived or not, because the type tells a reader what they're looking at. Internal and private repositories don't set this property.
+Topics are for discoverability only. Every public repository has a type, archived or not, because the type tells a reader what they're looking at. Internal and private repositories set this property too. They can also use a few internal-only types, which public repositories can't.
 
 Some existing repositories have taxonomy types in their names. We'll rename them over time.
 
@@ -89,7 +89,7 @@ Keep an archived repository **public** when something outside still points at it
 
 Don't default to public. **A stale public repository is training surface**: an abandoned repository keeps teaching humans and agents old practices long after the code stops mattering. Weigh each repository's reference value against that, and record why you chose its visibility.
 
-An archived repository that stays public keeps its [taxonomy type](./repository-taxonomy.md) and needs the archive note below. One that moves internal needs neither.
+An archived repository keeps its [taxonomy type](./repository-taxonomy.md) whatever its visibility. One that stays public also needs the archive note below. One that moves internal doesn't.
 
 ### Required archive note
 
@@ -120,11 +120,24 @@ Drop the "pinned to" line when the repository never targeted a specific version.
 
 Prefer archiving. Delete a repository only when it has **no reference value at all**, such as an empty or unused fork or an experiment that was never published. Never delete a repository that has been public and referenced.
 
+## Auditing
+
+Harper engineers check public repositories against this policy with an internal audit tool. It's a work in progress. Today it checks that:
+
+- Every repository has a `repo-type`, and its name doesn't encode the type.
+- Active repositories have a `LICENSE` and a `README`.
+- Repositories that consume Harper declare its version, and types that track latest Harper include the latest release.
+- Snapshots set `homepage`, and archived repositories have the archive note.
+
+It also reports maintenance signals: no push in a year, failing checks on the default branch, and dependency update PRs left open.
+
+Findings are prompts for the owning team, not penalties. A repository that can't meet this policy is a candidate for [archiving](#public-archived).
+
 ## Roadmap
 
 This policy is still being built out. Planned work:
 
-- Automated checks for the requirements above: `repo-type` set, license present, Harper version declared, and README shape.
+- More automated checks: README shape, ownership, and a scheduled audit run.
 - A standard required meta-document set, building on [meta documents](./meta-documents.md), including `README` and `CONTRIBUTING` templates.
 - An ownership registry and a review cadence.
 - A separate internal and private repository policy.
