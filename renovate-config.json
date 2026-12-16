@@ -1,0 +1,36 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": "HarperFast's shared Renovate preset. Extend it with \"github>HarperFast/.github:renovate-config\" and add repository-specific rules after it.",
+	"extends": ["config:recommended"],
+	"timezone": "America/New_York",
+	"schedule": ["before 9am on Monday"],
+	"semanticCommits": "enabled",
+	"minimumReleaseAge": "3 days",
+	"internalChecksFilter": "strict",
+	"lockFileMaintenance": { "enabled": false },
+	"packageRules": [
+		{
+			"description": "Pin GitHub Actions and reusable workflows to commit SHAs.",
+			"matchDepTypes": ["action", "workflow"],
+			"pinDigests": true
+		},
+		{
+			"description": "Put all the pins in one PR. Later version updates of actions and workflows follow the rules below.",
+			"groupName": "pin digests",
+			"groupSlug": "all-digests",
+			"matchUpdateTypes": ["pinDigest"]
+		},
+		{
+			"description": "Group minor and patch updates into one PR. A 0.x minor can break, so 0.x dependencies, including v0.x action tags, get their own PRs.",
+			"groupName": "all non-major dependencies",
+			"groupSlug": "all-minor-patch",
+			"matchUpdateTypes": ["minor", "patch"],
+			"matchCurrentVersion": "!/^v?0\\./"
+		},
+		{
+			"description": "Hold conventional-changelog-conventionalcommits on v9: @semantic-release/release-notes-generator@14 bundles the Handlebars conventional-changelog-writer@8, and preset v10's function-based templates render empty release notes under writer@8. Drop once release-notes-generator ships a writer@9 major.",
+			"matchPackageNames": ["conventional-changelog-conventionalcommits"],
+			"allowedVersions": "<10"
+		}
+	]
+}
